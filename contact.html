@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>FitTrack</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Contact Us</h2>
+
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Name" required><br><br>
+    <input type="email" id="email" placeholder="Email" required><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <!-- success message -->
+  <p id="message"></p>
+
+  <hr>
+
+  <!-- contact info -->
+  <h3>Contact Information</h3>
+  <p>Email: fittrack@gmail.com</p>
+  <p>Phone: +44 7440 133087</p>
+
+  <!-- ===================== -->
+  <!-- 💬 CHAT BOX (ADDED) -->
+  <!-- ===================== -->
+
+  <hr>
+
+  <h3>💬 Chat With Us</h3>
+
+  <div id="chatBox" class="chat-box"></div>
+
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type your message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 FitTrack</p>
+</footer>
+
+<script src="js/form.js"></script>
+
+<!-- CHAT SCRIPT (ADDED ONLY) -->
+<script>
+function sendMessage() {
+  let input = document.getElementById("chatInput");
+  let chatBox = document.getElementById("chatBox");
+
+  let message = input.value.trim();
+
+  if (message === "") return;
+
+  // user message
+  let userMsg = document.createElement("div");
+  userMsg.className = "message user";
+  userMsg.innerText = message;
+  chatBox.appendChild(userMsg);
+
+  input.value = "";
+
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  // bot reply
+  setTimeout(() => {
+    let botMsg = document.createElement("div");
+    botMsg.className = "message bot";
+
+    botMsg.innerText = getBotReply(message);
+    chatBox.appendChild(botMsg);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }, 800);
+}
+
+function getBotReply(msg) {
+  msg = msg.toLowerCase();
+
+  if (msg.includes("hello")) return "Hi! Welcome to FitTrack 👋";
+  if (msg.includes("bmi")) return "You can check BMI in the Services page.";
+  if (msg.includes("help")) return "I’m here to help you with fitness and health!";
+  if (msg.includes("contact")) return "You can contact us using the form above.";
+
+  return "Thanks for your message! 😊";
+}
+</script>
+
+</body>
+</html>

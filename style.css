@@ -1,0 +1,302 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+
+  background-image: url("https://images.unsplash.com/photo-1517838277536-f5f99be501cd");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  min-height: 100vh;
+
+  animation: pageLoad 0.8s ease-in-out;
+}
+
+/* GLASS CONTAINER STYLE */
+header, main, footer {
+  width: 90%;
+  max-width: 980px;
+  margin: 20px auto;
+  padding: 28px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+  transition: 0.3s ease;
+
+  position: relative;
+  z-index: 1;
+}
+
+header:hover, main:hover, footer:hover {
+  transform: translateY(-5px) scale(1.01);
+}
+
+/* HEADER */
+header {
+  text-align: center;
+}
+
+/* NAVIGATION */
+nav a {
+  color: #222;
+  margin: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #00a859;
+}
+
+/* MAIN CONTENT */
+main {
+  text-align: center;
+}
+
+/* INPUT FIELDS */
+input {
+  padding: 12px;
+  margin: 10px;
+  width: 80%;
+  max-width: 340px;
+
+  border: 1px solid #ddd;
+  border-radius: 12px;
+
+  outline: none;
+  font-size: 15px;
+
+  transition: 0.3s;
+  background: rgba(255,255,255,0.9);
+}
+
+input:focus {
+  border-color: #00a859;
+  box-shadow: 0 0 12px rgba(0, 168, 89, 0.4);
+  transform: scale(1.03);
+}
+
+/* BUTTON */
+button {
+  padding: 12px 24px;
+  margin-top: 12px;
+
+  background: linear-gradient(135deg, #00a859, #00d46f);
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+
+  cursor: pointer;
+  font-weight: bold;
+
+  position: relative;
+  overflow: hidden;
+
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(0, 168, 89, 0.4);
+}
+
+/* BUTTON SHINE EFFECT */
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+/* OUTPUT TEXT */
+#result, #quote, #message {
+  margin-top: 18px;
+  font-weight: bold;
+  font-size: 18px;
+
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+}
+
+/* ===================== */
+/* IMAGE SLIDER */
+/* ===================== */
+
+.slider {
+  width: 100%;
+  max-width: 900px;
+  height: 350px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.slide {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  opacity: 0;
+  transform: scale(1.05);
+
+  transition: opacity 1s ease-in-out, transform 5s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ===================== */
+/* ADVANCED EFFECTS */
+/* ===================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 2px, transparent 2px);
+  background-size: 60px 60px;
+  animation: floatBg 20s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatBg {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-100px); }
+}
+
+#result {
+  animation: pulse 1.5s ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 0; }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h1, h2 {
+  text-shadow: 0 0 10px rgba(0, 168, 89, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes pageLoad {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===================== */
+/* RESPONSIVE */
+/* ===================== */
+
+@media (max-width: 600px) {
+  header, main, footer {
+    width: 95%;
+    padding: 18px;
+  }
+
+  input {
+    width: 90%;
+  }
+
+  .slider {
+    height: 220px;
+  }
+
+  .slide {
+    height: 220px;
+  }
+
+  button {
+    width: 90%;
+  }
+}
+
+/* fade animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================== */
+/* 💬 CHAT BOX (ADDED) */
+/* ===================== */
+
+.chat-box {
+  height: 300px;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: left;
+  margin-top: 10px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.message {
+  padding: 8px 12px;
+  margin: 6px 0;
+  border-radius: 10px;
+  max-width: 70%;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.user {
+  background: linear-gradient(135deg, #00a859, #00d46f);
+  color: white;
+  margin-left: auto;
+}
+
+.bot {
+  background: #eee;
+  color: #333;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+}

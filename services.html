@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitTrack // BMI System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>FitTrack</h1>
+  <p>Digital Health System</p>
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="services.html">SYSTEM</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<main class="center">
+
+  <div class="glass-card">
+
+    <h2>BODY MASS INDEX</h2>
+    <p class="glow-text">Enter biometric data</p>
+
+    <input type="number" id="height" placeholder="HEIGHT (CM)">
+    <input type="number" id="weight" placeholder="WEIGHT (KG)">
+
+    <button onclick="calculateBMI()">CALCULATE SYSTEM</button>
+
+    <p id="result"></p>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 FITTRACK SYSTEM ONLINE</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
